@@ -1,0 +1,67 @@
+{
+  "name": "NetWorthSnapshot",
+  "type": "object",
+  "properties": {
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "net_worth": {
+      "type": "number",
+      "default": 0
+    },
+    "total_assets": {
+      "type": "number",
+      "default": 0
+    },
+    "total_liabilities": {
+      "type": "number",
+      "default": 0
+    },
+    "cash_balance": {
+      "type": "number",
+      "default": 0
+    },
+    "investments": {
+      "type": "number",
+      "default": 0
+    },
+    "savings": {
+      "type": "number",
+      "default": 0
+    },
+    "manual_assets": {
+      "type": "number",
+      "default": 0
+    },
+    "manual_liabilities": {
+      "type": "number",
+      "default": 0
+    },
+    "credit_card_debt": {
+      "type": "number",
+      "default": 0
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "snapshot_date",
+    "net_worth"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
