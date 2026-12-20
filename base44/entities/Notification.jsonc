@@ -1,0 +1,81 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "pix_sent",
+        "pix_received",
+        "debit_purchase",
+        "credit_purchase",
+        "bank_transfer",
+        "deposit",
+        "withdrawal",
+        "investment_created",
+        "investment_redeemed",
+        "budget_warning",
+        "budget_exceeded",
+        "sync_completed",
+        "sync_failed",
+        "security",
+        "system",
+        "transaction",
+        "insight",
+        "card_due",
+        "card_closing",
+        "installment",
+        "subscription_charge",
+        "recurring_payment",
+        "goal_deadline",
+        "planner_deadline",
+        "calendar_event",
+        "bill_due"
+      ]
+    },
+    "is_read": {
+      "type": "boolean",
+      "default": false
+    },
+    "icon": {
+      "type": "string"
+    },
+    "related_id": {
+      "type": "string"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "title",
+    "message",
+    "type"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
