@@ -1,0 +1,108 @@
+{
+  "name": "Goal",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "goal_type": {
+      "type": "string",
+      "enum": [
+        "emergency_fund",
+        "travel",
+        "house",
+        "car",
+        "motorcycle",
+        "education",
+        "wedding",
+        "retirement",
+        "electronics",
+        "business",
+        "investment",
+        "custom"
+      ],
+      "default": "custom"
+    },
+    "target_amount": {
+      "type": "number"
+    },
+    "current_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "monthly_contribution": {
+      "type": "number",
+      "default": 0
+    },
+    "target_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "color": {
+      "type": "string",
+      "default": "#8B5CF6"
+    },
+    "icon": {
+      "type": "string",
+      "default": "target"
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "paused",
+        "cancelled"
+      ],
+      "default": "active"
+    },
+    "progress_mode": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "account",
+        "investment",
+        "transfer"
+      ],
+      "default": "manual"
+    },
+    "linked_account_id": {
+      "type": "string"
+    },
+    "linked_investment_id": {
+      "type": "string"
+    },
+    "cover_image_url": {
+      "type": "string"
+    },
+    "motivation_phrase": {
+      "type": "string"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "name",
+    "goal_type",
+    "target_amount"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
