@@ -1,0 +1,189 @@
+{
+  "name": "Transaction",
+  "type": "object",
+  "properties": {
+    "amount": {
+      "type": "number"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "income",
+        "expense",
+        "transfer",
+        "investment"
+      ]
+    },
+    "transaction_type": {
+      "type": "string",
+      "enum": [
+        "debit",
+        "credit",
+        "pix",
+        "bank_transfer",
+        "cash_withdrawal",
+        "cash_deposit",
+        "other"
+      ],
+      "default": "debit"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "food",
+        "restaurants",
+        "supermarket",
+        "transportation",
+        "fuel",
+        "health",
+        "pharmacy",
+        "shopping",
+        "entertainment",
+        "education",
+        "salary",
+        "investments",
+        "bills",
+        "taxes",
+        "housing",
+        "utilities",
+        "travel",
+        "subscriptions",
+        "pix_sent",
+        "pix_received",
+        "transfer",
+        "cash_withdrawal",
+        "cash_deposit",
+        "refund",
+        "withdrawal",
+        "fees",
+        "interest",
+        "other"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "merchant": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "pix",
+        "credit_card",
+        "debit_card",
+        "ted",
+        "doc",
+        "boleto",
+        "automatic_debit",
+        "cash",
+        "other"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "pending",
+        "scheduled",
+        "cancelled"
+      ],
+      "default": "completed"
+    },
+    "bank_account_id": {
+      "type": "string"
+    },
+    "destination_account_id": {
+      "type": "string"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "is_automatic_debit": {
+      "type": "boolean",
+      "default": false
+    },
+    "recurrence": {
+      "type": "string",
+      "enum": [
+        "none",
+        "daily",
+        "weekly",
+        "biweekly",
+        "monthly",
+        "quarterly",
+        "semiannual",
+        "annual",
+        "custom"
+      ],
+      "default": "none"
+    },
+    "recurrence_dates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "installment_total": {
+      "type": "number"
+    },
+    "installment_current": {
+      "type": "number"
+    },
+    "installment_group_id": {
+      "type": "string"
+    },
+    "scheduled_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "pix_type": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "scheduled",
+        "installment"
+      ]
+    },
+    "card_id": {
+      "type": "string"
+    },
+    "statement_id": {
+      "type": "string"
+    },
+    "source_institution": {
+      "type": "string"
+    },
+    "destination_institution": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "amount",
+    "type",
+    "category",
+    "description",
+    "date"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
