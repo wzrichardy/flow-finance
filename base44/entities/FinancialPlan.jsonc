@@ -1,0 +1,74 @@
+{
+  "name": "FinancialPlan",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "target_amount": {
+      "type": "number"
+    },
+    "target_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "current_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "down_payment": {
+      "type": "number",
+      "default": 0
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "cash",
+        "installments"
+      ],
+      "default": "cash"
+    },
+    "installments": {
+      "type": "number",
+      "default": 1
+    },
+    "linked_goal_id": {
+      "type": "string"
+    },
+    "linked_wishlist_item_id": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planning",
+        "in_progress",
+        "completed",
+        "cancelled"
+      ],
+      "default": "planning"
+    }
+  },
+  "required": [
+    "name",
+    "target_amount",
+    "target_date"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
