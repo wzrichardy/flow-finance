@@ -1,0 +1,71 @@
+{
+  "name": "Liability",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "credit_card",
+        "loan",
+        "financing",
+        "installment",
+        "other"
+      ],
+      "default": "other"
+    },
+    "outstanding_balance": {
+      "type": "number",
+      "default": 0
+    },
+    "interest_rate": {
+      "type": "number"
+    },
+    "monthly_payment": {
+      "type": "number"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "description": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "credit_card",
+        "open_finance"
+      ],
+      "default": "manual"
+    },
+    "related_entity_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "outstanding_balance"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
