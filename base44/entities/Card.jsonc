@@ -1,0 +1,114 @@
+{
+  "name": "Card",
+  "type": "object",
+  "properties": {
+    "institution": {
+      "type": "string"
+    },
+    "nickname": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "string",
+      "enum": [
+        "visa",
+        "mastercard",
+        "elo",
+        "amex",
+        "hipercard",
+        "cabal",
+        "diners",
+        "discover",
+        "unionpay",
+        "other"
+      ]
+    },
+    "card_type": {
+      "type": "string",
+      "enum": [
+        "credit",
+        "debit",
+        "multiple",
+        "prepaid"
+      ],
+      "default": "credit"
+    },
+    "last_four": {
+      "type": "string"
+    },
+    "credit_limit": {
+      "type": "number",
+      "default": 0
+    },
+    "available_limit": {
+      "type": "number",
+      "default": 0
+    },
+    "used_limit": {
+      "type": "number",
+      "default": 0
+    },
+    "closing_day": {
+      "type": "number"
+    },
+    "due_day": {
+      "type": "number"
+    },
+    "color": {
+      "type": "string",
+      "default": "#8B5CF6"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "archived",
+        "blocked"
+      ],
+      "default": "active"
+    },
+    "is_main": {
+      "type": "boolean",
+      "default": false
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "open_finance"
+      ],
+      "default": "manual"
+    },
+    "open_finance_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "institution",
+    "nickname",
+    "brand",
+    "card_type",
+    "last_four"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
