@@ -1,0 +1,92 @@
+{
+  "name": "BankAccount",
+  "type": "object",
+  "properties": {
+    "institution": {
+      "type": "string"
+    },
+    "account_type": {
+      "type": "string",
+      "enum": [
+        "checking",
+        "savings",
+        "investment",
+        "salary",
+        "cash",
+        "digital_wallet",
+        "transportation",
+        "credit_card",
+        "other"
+      ]
+    },
+    "account_name": {
+      "type": "string"
+    },
+    "balance": {
+      "type": "number",
+      "default": 0
+    },
+    "available_balance": {
+      "type": "number",
+      "default": 0
+    },
+    "credit_limit": {
+      "type": "number"
+    },
+    "last_sync": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_connected": {
+      "type": "boolean",
+      "default": true
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "open_finance"
+      ],
+      "default": "manual"
+    },
+    "sync_status": {
+      "type": "string",
+      "enum": [
+        "connected",
+        "synchronizing",
+        "failed",
+        "disconnected",
+        "consent_expired"
+      ],
+      "default": "connected"
+    },
+    "color": {
+      "type": "string"
+    },
+    "icon_url": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "institution",
+    "account_type",
+    "account_name"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
