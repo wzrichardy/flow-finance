@@ -1,0 +1,38 @@
+{
+  "name": "CategoryRule",
+  "type": "object",
+  "properties": {
+    "merchant": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "count": {
+      "type": "number",
+      "default": 1
+    },
+    "confidence": {
+      "type": "number",
+      "default": 0.5
+    }
+  },
+  "required": [
+    "merchant",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
