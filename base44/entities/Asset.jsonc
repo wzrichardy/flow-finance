@@ -1,0 +1,70 @@
+{
+  "name": "Asset",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "bank_account",
+        "investment",
+        "savings",
+        "emergency_fund",
+        "cash",
+        "transportation_card",
+        "real_estate",
+        "vehicle",
+        "other"
+      ],
+      "default": "other"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "current_value": {
+      "type": "number",
+      "default": 0
+    },
+    "currency": {
+      "type": "string",
+      "default": "BRL"
+    },
+    "description": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "bank_account",
+        "investment",
+        "goal"
+      ],
+      "default": "manual"
+    },
+    "related_entity_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "current_value"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
