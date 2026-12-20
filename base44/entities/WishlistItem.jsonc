@@ -1,0 +1,52 @@
+{
+  "name": "WishlistItem",
+  "type": "object",
+  "properties": {
+    "wishlist_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "estimated_price": {
+      "type": "number",
+      "default": 0
+    },
+    "note": {
+      "type": "string"
+    },
+    "is_purchased": {
+      "type": "boolean",
+      "default": false
+    },
+    "actual_paid": {
+      "type": "number",
+      "default": 0
+    },
+    "purchased_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "linked_plan_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "wishlist_id",
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
