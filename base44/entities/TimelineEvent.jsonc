@@ -1,0 +1,99 @@
+{
+  "name": "TimelineEvent",
+  "type": "object",
+  "properties": {
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "transaction",
+        "pix",
+        "card_purchase",
+        "bank_transfer",
+        "investment_purchase",
+        "investment_redemption",
+        "investment_maturity",
+        "salary",
+        "income",
+        "budget_alert",
+        "goal_created",
+        "goal_contribution",
+        "goal_completed",
+        "account_connected",
+        "report_generated",
+        "manual"
+      ],
+      "default": "manual"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string",
+      "default": "BRL"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "related_module": {
+      "type": "string"
+    },
+    "related_entity_id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "is_favorite": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_pinned": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "pending",
+        "cancelled"
+      ],
+      "default": "completed"
+    }
+  },
+  "required": [
+    "event_type",
+    "title",
+    "date"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
