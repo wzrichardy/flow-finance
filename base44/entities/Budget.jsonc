@@ -1,0 +1,112 @@
+{
+  "name": "Budget",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "food",
+        "restaurants",
+        "supermarket",
+        "transportation",
+        "fuel",
+        "health",
+        "pharmacy",
+        "shopping",
+        "entertainment",
+        "education",
+        "investments",
+        "bills",
+        "taxes",
+        "housing",
+        "utilities",
+        "travel",
+        "subscriptions",
+        "other"
+      ]
+    },
+    "limit_amount": {
+      "type": "number"
+    },
+    "spent_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "period": {
+      "type": "string",
+      "enum": [
+        "weekly",
+        "monthly",
+        "quarterly",
+        "semiannual",
+        "annual",
+        "custom"
+      ],
+      "default": "monthly"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "month": {
+      "type": "string"
+    },
+    "year": {
+      "type": "number"
+    },
+    "color": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "exceeded",
+        "archived"
+      ],
+      "default": "active"
+    },
+    "alert_70_sent": {
+      "type": "boolean",
+      "default": false
+    },
+    "alert_90_sent": {
+      "type": "boolean",
+      "default": false
+    },
+    "alert_exceeded_sent": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "category",
+    "limit_amount",
+    "period"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
