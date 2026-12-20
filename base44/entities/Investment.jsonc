@@ -1,0 +1,118 @@
+{
+  "name": "Investment",
+  "type": "object",
+  "properties": {
+    "institution": {
+      "type": "string"
+    },
+    "investment_type": {
+      "type": "string",
+      "enum": [
+        "savings",
+        "cdb",
+        "cdi",
+        "tesouro_direto",
+        "lci",
+        "lca",
+        "fund",
+        "stocks",
+        "etf",
+        "pension",
+        "caixinha",
+        "fii",
+        "crypto",
+        "other"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "invested_value": {
+      "type": "number"
+    },
+    "current_value": {
+      "type": "number"
+    },
+    "profit_loss": {
+      "type": "number"
+    },
+    "percentage_return": {
+      "type": "number"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "maturity_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_update": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "liquidity": {
+      "type": "string",
+      "enum": [
+        "immediate",
+        "d30",
+        "d60",
+        "d90",
+        "d180",
+        "d365",
+        "d730",
+        "d1095",
+        "d1825",
+        "custom",
+        "at_maturity",
+        "daily",
+        "d1",
+        "other"
+      ]
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "open_finance"
+      ],
+      "default": "manual"
+    },
+    "is_archived": {
+      "type": "boolean",
+      "default": false
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "institution",
+    "investment_type",
+    "name",
+    "invested_value",
+    "current_value"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
